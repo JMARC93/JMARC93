@@ -10,4 +10,8 @@ public class BlogApiApplication {
 		SpringApplication.run(BlogApiApplication.class, args);
 	}
 
+	public static String helloWorld() {
+		return "Hello, World!";
+	}
+
 }

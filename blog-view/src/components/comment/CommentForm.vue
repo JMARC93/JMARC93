@@ -152,7 +152,7 @@
 				const adminToken = window.localStorage.getItem('adminToken')
 				if (adminToken) {
 					//博主登录后，localStorage中会存储token，在后端设置属性，可以不校验昵称、邮箱
-					if (this.commentForm.content === '' || this.commentForm.content.length > 250) {
+					if (this.commentForm.content.trim() === '' || this.commentForm.content.length > 250) {
 						return this.$notify({
 							title: '评论失败',
 							message: '评论内容有误',
@@ -164,7 +164,7 @@
 				}
 				const blogToken = window.localStorage.getItem(`blog${this.commentQuery.blogId}`)
 				this.$refs.formRef.validate(valid => {
-					if (!valid || this.commentForm.content === '' || this.commentForm.content.length > 250) {
+					if (!valid || this.commentForm.content.trim() === '' || this.commentForm.content.length > 250) {
 						this.$notify({
 							title: '评论失败',
 							message: '请正确填写评论',
